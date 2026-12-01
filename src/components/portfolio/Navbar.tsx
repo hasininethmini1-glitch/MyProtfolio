@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { navigation, personal } from "@/data/portfolio";
 
@@ -7,6 +7,23 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    const shouldBeDark = savedTheme ? savedTheme === "dark" : true;
+    setIsDark(shouldBeDark);
+    document.documentElement.classList.toggle("dark", shouldBeDark);
+  }, []);
+
+  const toggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      localStorage.setItem("theme", next ? "dark" : "light");
+      return next;
+    });
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,6 +50,8 @@ export function Navbar() {
         <button onClick={() => goTo("home")} className="min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Go to home">
           <span className="block truncate font-display text-lg font-semibold text-foreground">Hasini Nethmini<span className="text-primary">.</span></span>
         </button>
+
+        {/* Desktop Navigation + Theme Toggle + CV */}
         <div className="hidden items-center gap-1 xl:flex">
           <nav aria-label="Main navigation" className="flex items-center gap-1">
             {navigation.map(([label, id]) => (
@@ -42,14 +61,47 @@ export function Navbar() {
               </button>
             ))}
           </nav>
-          <Button asChild className="ml-3">
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="ml-2"
+          >
+            {isDark ? <Sun className="size-4 text-primary" /> : <Moon className="size-4 text-primary" />}
+          </Button>
+
+          <Button asChild className="ml-2">
             <a href={personal.cvPath} download="Hasini-Nethmini-CV.pdf"><Download />Download CV</a>
           </Button>
         </div>
-        <Button variant="ghost" size="icon" className="min-h-11 min-w-11 xl:hidden" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open}>
-          {open ? <X /> : <Menu />}
-        </Button>
+
+        {/* Mobile Theme Toggle + Menu Button */}
+        <div className="flex items-center gap-1 xl:hidden">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="min-h-11 min-w-11"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {isDark ? <Sun className="size-5 text-primary" /> : <Moon className="size-5 text-primary" />}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="min-h-11 min-w-11"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+          >
+            {open ? <X /> : <Menu />}
+          </Button>
+        </div>
       </div>
+
       {open ? (
         <div className="border-t border-border bg-background px-4 py-5 shadow-xl xl:hidden">
           <nav aria-label="Mobile navigation" className="mx-auto grid max-w-7xl gap-1">

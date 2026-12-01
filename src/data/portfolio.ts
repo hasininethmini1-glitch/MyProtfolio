@@ -14,13 +14,14 @@ export type Project = {
 export const personal = {
   name: "Hasini Nethmini",
   primaryTitle: "IT Intern",
-  secondaryTitle: "Trainee Software Developer",
-  positioning: "IT Intern → Trainee Software Developer → Aspiring Software Engineer",
+  secondaryTitle: "Associate Software Engineer",
+  positioning: "IT Intern → Associate Software Engineer → Full-Stack Developer",
   tagline: "Building practical, user-focused software solutions with modern technologies.",
   email: "hasininethmini1@gmail.com",
   phone: "+94 701352955",
   location: "Ganemulla, Sri Lanka",
   cvPath: "/Hasini-Nethmini-CV.pdf",
+  photo: "/My_Photo.jpeg",
   socials: {
     github: "https://github.com/hasininethmini1-glitch",
     linkedin: "https://linkedin.com/in/hasini-nethmini-1a31b740a",
@@ -35,12 +36,19 @@ export const navigation = [
 ] as const;
 
 export const skillGroups = [
-  { title: "Programming Languages", skills: ["HTML5","CSS3","Java", "C#", "JavaScript", "PHP", "SQL", "Python"] },
-  { title: "Web Technologies", skills: ["React.js", "Node.js", "Express.js"] },
-  { title: "Databases", skills: ["MySQL", "Firebase"] },
-  { title: "Office Suite", skills: ["MS Word", "MS Excel", "MS PowerPoint", "MS Access"] },
-  { title: "Tools", skills: ["Figma", "GitHub", "Canva"] },
+  { title: "Programming Languages", skills: ["HTML5","CSS3","Java", "C#", "JavaScript","TypeScript", "PHP", "SQL", "Python"] },
+  { title: "Web Technologies", skills: ["React.js", "Node.js", "Express.js",".NET"] },
+  { title: "Databases", skills: ["MySQL", "Firebase","MongoDB","SQLite"] },
+  { title: "Office Suite", skills: ["MS Word", "MS Excel", "MS PowerPoint", "MS Access","MS Project","Google sheets"] },
+  { title: "Tools", skills: ["Figma", "GitHub","Git", "Canva"] },
   { title: "Concepts", skills: ["Object-Oriented Programming","Database Management","Software Engineering", "Version Control","Responsive Web Development"] },
+  { title: "Networking & Cybersecurity", 
+    skills: ["Networking Basics",
+      "Cybersecurity Fundamentals",
+      "Network Security",
+      "IP Addressing & Subnetting",
+      "Threat & Vulnerability Awareness",
+      "Cisco Packet Tracer"] },
 ] as const;
 
 export const projects: Project[] = [
@@ -55,7 +63,7 @@ export const projects: Project[] = [
       "Role-Based Security: JWT authentication with customized user privileges for Admin, Warehouse Manager,Human Resources Manager and Site Supervisors.","  Real-Time Inventory Logic: Automated inventory tracking with proactive low-stock notifications to prevent construction halts.","  Digital Requisition Approval: Formal request and dispatch workflow connecting field site supervisors directly to the warehouse. "," Algorithmic Payroll Processing: Links digital attendance logs to predefined wage rates, automating weekly/monthly labor payouts. "," Visual Analytics Dashboard: Interactive data visualization monitoring budget overruns, resource allocations and overall project health."
     ],
     github: "https://github.com/hasininethmini1-glitch/Human-Resources-Inventory-Management-System",
-    liveDemo: "https://drive.google.com/file/d/1dZxZvGmB2zOIuCSPzbu7qGP1CIwJdI_Y/view?usp=sharing",
+    liveDemo: "https://youtu.be/R5NhAZa7njw?si=aT82bsW94V1Wj5AK",
     featured: true,
   },
   {
@@ -66,7 +74,7 @@ export const projects: Project[] = [
     features: ["Role-Based Access Control", "Employee Information Management", "Attendance Management", "Leave Management", "Task Management", "Automated Report Generation"],
     details:["Engineered a graphical desktop UI with Java Swing and JDBC connected to a local MySQL database for secure data management.  ","Implemented Role-Based Access Control (RBAC) separating Administrator and Staff privileges.","  Built an Automated Attendance & Leave Management Workflow to replace handwritten logbooks and track staff leave approvals. "," Automated Payroll Engine calculations for monthly salaries, overtime and statutory deductions based on real-time attendance logs. "," Designed a Task & Performance Monitoring Module allowing managers to assign tasks, set deadlines, and evaluate staff productivity."],
     github: "https://github.com/hasininethmini1-glitch/Employee-Management-System",
-    liveDemo: "https://drive.google.com/file/d/18JyYHufUt0IevWhYjK3whPI6WYGzbwNu/view?usp=sharing",
+    liveDemo: "https://youtu.be/kwKCEE_UJIs?si=Lt9yf0qmC2z_89Fw",
   },
   {
     title: "E-Commerce Web Application for Phone Shop", type: "Web Application",
@@ -87,7 +95,7 @@ export const projects: Project[] = [
       "Integrated product stock quantity tracking to update inventory levels dynamically upon checkout and order placement."
     ],
     github: "https://github.com/hasininethmini1-glitch/mobile_shop",
-    liveDemo: "https://drive.google.com/file/d/1e6Gp5MfQQKLHaL28qXlm5RPe1BAjjivT/view?usp=sharing", 
+    liveDemo: "https://youtu.be/ehyCUA_5RSc?si=5luB7usi9QNR-ZYC", 
   },
   {
     title: "Patient Management System", type: "Group Project",
@@ -131,9 +139,27 @@ export const projects: Project[] = [
 ];
 
 export const education = [
-  { title: "Higher National Diploma in Information Technology (HNDIT)", institution: "Sri Lanka Institute of Advanced Technological Education – Gampaha", date: "2024 – Present", details: ["GPA: 3.72 / 4.00", "Academic progress: Up to Semester 03"] },
-  { title: "G.C.E. Advanced Level", institution: "Physical Science Stream | 2022 (2023)", date: "", details: ["ICT — C", "Combined Mathematics — S", "Physics — S"] },
-  { title: "G.C.E. Ordinary Level", institution: "2019", date: "", details: ["Buddhism — A",
+  {
+    title: "Higher National Diploma in Information Technology (HNDIT)",
+    institution: "Sri Lanka Institute of Advanced Technological Education – Gampaha",
+    date: "2024 – Present",
+    details: [
+      "CGPA: 3.79 / 4.00 (Completed all 4 academic semesters)",
+      "Final Stage: Completing 6-month NAITA Industrial Training at ANC Education",
+    ],
+  },
+  {
+    title: "G.C.E. Advanced Level",
+    institution: "Physical Science Stream | 2022 (2023)",
+    date: "",
+    details: ["ICT — C", "Combined Mathematics — S", "Physics — S"],
+  },
+  {
+    title: "G.C.E. Ordinary Level",
+    institution: "2019",
+    date: "",
+    details: [
+      "Buddhism — A",
       "Sinhala Language & Literature — A",
       "Mathematics — A",
       "History — A",
@@ -141,22 +167,84 @@ export const education = [
       "Information & Communication Technology — A",
       "Business & Account Studies — B",
       "English Language — C",
-      "Science — C"] },
+      "Science — C",
+    ],
+  },
 ] as const;
 
 export const courses = [
-  { title: "Trainee – Full Stack Developer Programme", institution: "University of Moratuwa – Open Online Courses", date: "March 2026 – September 2026", description: "Completed the Trainee – Full Stack Developer Programme through the University of Moratuwa Open Online Courses, developing practical knowledge and skills related to full-stack web development.", status: "Completed" },
+  {
+    title: "Introduction to Cybersecurity",
+    institution: "Cisco Networking Academy",
+    date: "November 2026",
+    description: "Completed training in core cybersecurity principles, common cyber threats and vulnerabilities, network defense, and protecting personal and organizational data.",
+    status: "Completed",
+    certificateUrl: "https://lnkd.in/gwB-VaBP",
+  },
 
-  { title: "AI Fundamentals", institution: "LEARN", date: "March 2026", description: "Completed AI Fundamentals training.", status: "Completed"},
+  {
+    title: "Networking Basics",
+    institution: "Cisco Networking Academy",
+    date: "November 2026",
+    description: "Completed foundational networking training covering network communication, IPv4/IPv6 addressing, routers, switches, wireless connectivity, and basic network troubleshooting.",
+    status: "Completed",
+    certificateUrl: "https://www.credly.com/badges/42a734fc-fe09-43ec-a5fe-3ebe61e487d8",
+  },
 
-  { title: "Certificate in Graphic Designing", institution: "Zonal Computer Resource Centre, Galahitiyawa National School", date: "2023", description: "Completed training in graphic designing.", status: "Completed" },
+  {
+    title: "Trainee – Full Stack Developer Programme",
+    institution: "University of Moratuwa – Open Online Courses",
+    date: "",
+    description: "Completed the Trainee – Full Stack Developer Programme through the University of Moratuwa Open Online Courses, developing practical knowledge and skills related to full-stack web development.",
+    status: "Pending",
+    certificateUrl: "",
+  },
 
-  { title: "Certificate in Office Application", institution: "Zonal Computer Resource Centre, Galahitiyawa National School", date: "2023", description: "Completed training in office applications and developed practical computer application skills.", status: "Completed" },
+  {
+    title: "AI Fundamentals",
+    institution: "LEARN",
+    date: "March 2026",
+    description: "Completed AI Fundamentals training.",
+    status: "Completed",
+    certificateUrl: "",
+  },
 
+  {
+    title: "Certificate in Graphic Designing",
+    institution: "Zonal Computer Resource Centre, Galahitiyawa National School",
+    date: "2023",
+    description: "Completed training in graphic designing.",
+    status: "Completed",
+    certificateUrl: "",
+  },
+
+  {
+    title: "Certificate in Office Application",
+    institution: "Zonal Computer Resource Centre, Galahitiyawa National School",
+    date: "2023",
+    description: "Completed training in office applications and developed practical computer application skills.",
+    status: "Completed",
+    certificateUrl: "",
+  },
 ] as const;
 
 export const journey = [
-  { year: "2023", title: "Banking Internship", place: "Regional Development Bank", detail: "September 2023 – March 2024" },
-  { year: "2024", title: "Started HNDIT", place: "Sri Lanka Institute of Advanced Technological Education – Gampaha", detail: "" },
-  { year: "2026 – Present", title: "Software Development & Professional Growth", place: "Continuously developing full-stack development skills and practical software projects.", detail: "" },
+  {
+    year: "2023 – 2024",
+    title: "Banking Internship",
+    place: "Regional Development Bank (RDB)",
+    detail: "September 2023 – March 2024",
+  },
+  {
+    year: "2024 – 2026",
+    title: "HNDIT Academic Studies",
+    place: "Sri Lanka Institute of Advanced Technological Education – Gampaha",
+    detail: "Completed 4 semesters with a 3.79 / 4.00 CGPA",
+  },
+  {
+    year: "Oct 2026 – Present",
+    title: "IT Intern (NAITA Industrial Training)",
+    place: "ANC Education – Colombo",
+    detail: "Completing HNDIT industrial training & transitioning toward Associate Software Engineer roles",
+  },
 ] as const;
